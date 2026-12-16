@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Website Effects</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b1020;color:#fff;overflow-x:hidden}
+.hero{min-height:70vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,#263b8f,#0b1020 65%)}
+.layer{position:absolute;border-radius:50%;filter:blur(2px);opacity:.75}.l1{width:340px;height:340px;background:#00d4ff33;left:8%;top:12%}.l2{width:220px;height:220px;background:#ff5ca833;right:10%;top:25%}.l3{width:130px;height:130px;background:#ffe45c44;left:45%;bottom:8%}
+.hero div{position:relative;z-index:2}h1{font-size:clamp(2.4rem,7vw,5rem);margin:0}section{padding:64px 20px;text-align:center}
+.cards{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;perspective:900px}.tilt{width:240px;height:300px;border-radius:22px;padding:28px;background:linear-gradient(160deg,#27306e,#141a3d);border:1px solid #4653b8;transform-style:preserve-3d;transition:transform .15s;box-shadow:0 24px 50px #0008}
+.tilt b{font-size:3rem;display:block;transform:translateZ(55px)}.tilt h3{transform:translateZ(35px)}
+.scene{width:220px;height:220px;margin:30px auto;perspective:1000px}.ring{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.face{position:absolute;inset:35px;display:grid;place-items:center;font-size:2.4rem;font-weight:800;border-radius:18px;background:linear-gradient(135deg,#7c5cff,#00d4ff);backface-visibility:hidden}
+.face:nth-child(1){transform:rotateY(0deg) translateZ(190px)}.face:nth-child(2){transform:rotateY(60deg) translateZ(190px)}
+.face:nth-child(3){transform:rotateY(120deg) translateZ(190px)}.face:nth-child(4){transform:rotateY(180deg) translateZ(190px)}
+.face:nth-child(5){transform:rotateY(240deg) translateZ(190px)}.face:nth-child(6){transform:rotateY(300deg) translateZ(190px)}
+@keyframes spin{to{transform:rotateY(360deg)}}.scene:hover .ring{animation-play-state:paused}
+</style></head><body>
+<header class="hero"><span class="layer l1" data-depth="18"></span><span class="layer l2" data-depth="-28"></span><span class="layer l3" data-depth="42"></span>
+<div><h1>3D Website Effects</h1><p>Move your mouse: parallax hero below, tilt cards and a rotating ring. Open source MIT.</p></div></header>
+<section><h2>3D Tilt Cards</h2><div class="cards">
+<article class="tilt"><b>🚀</b><h3>Launch</h3><p>Hover and move to tilt in 3D.</p></article>
+<article class="tilt"><b>💎</b><h3>Crystal</h3><p>Inner layers pop toward you.</p></article>
+<article class="tilt"><b>🎮</b><h3>Play</h3><p>Smooth reset when you leave.</p></article></div></section>
+<section><h2>Rotating 3D Carousel Ring</h2><p>Hover to pause.</p><div class="scene"><div class="ring">
+<div class="face">1</div><div class="face">2</div><div class="face">3</div><div class="face">4</div><div class="face">5</div><div class="face">6</div>
+</div></div></section>
+<script>
+document.querySelectorAll('.tilt').forEach(card=>{
+ card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*26)+'deg) rotateX('+(-y*26)+'deg) scale(1.04)'});
+ card.addEventListener('mouseleave',()=>card.style.transform='');});
+const hero=document.querySelector('.hero');
+hero.addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ document.querySelectorAll('.layer').forEach(l=>{const d=+l.dataset.depth;l.style.transform='translate('+(x*d)+'px,'+(y*d)+'px)'});});
+</script></body></html>
